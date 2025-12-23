@@ -1,0 +1,145 @@
+/* Additional Child-Friendly Styles */
+
+/* Fun Wiggle Animation */
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-3deg);
+    }
+
+    75% {
+        transform: rotate(3deg);
+    }
+}
+
+/* Bounce on Hover */
+.story-card:hover,
+.child-card:hover,
+.btn:hover {
+    animation: bounce 0.6s ease-in-out;
+}
+
+/* Add cute animal emojis to buttons */
+.btn-primary::before {
+    content: '🦊';
+    margin-right: 0.5rem;
+}
+
+.btn-primary::after {
+    content: '🐻';
+    margin-left: 0.5rem;
+}
+
+/* Make headings more playful */
+h1,
+h2,
+h3 {
+    text-shadow: 2px 2px 4px rgba(168, 85, 247, 0.1);
+}
+
+/* Add cute animal decorations to titles */
+.section-title::before {
+    content: '🦊 ';
+}
+
+.section-title::after {
+    content: ' 🐻';
+}
+
+/* Colorful borders for cards */
+.card {
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.card:hover::before {
+    opacity: 0.3;
+}
+
+/* Fun loading spinner */
+.loader-circle {
+    background: conic-gradient(from 0deg,
+            hsl(270, 95%, 65%),
+            hsl(340, 100%, 65%),
+            hsl(45, 100%, 60%),
+            hsl(200, 90%, 60%),
+            hsl(270, 95%, 65%));
+}
+
+/* Playful scrollbar */
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-scrollbar-thumb:hover {
+    background: var(--gradient-warm);
+}
+
+/* Add cute animals to page background - more subtle */
+body::before {
+    content: '🦊';
+    position: fixed;
+    top: 5%;
+    right: 8%;
+    font-size: 3rem;
+    opacity: 0.12;
+    animation: wiggle 3s ease-in-out infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+    z-index: 0;
+}
+
+body::after {
+    content: '🐻';
+    position: fixed;
+    bottom: 8%;
+    left: 8%;
+    font-size: 3rem;
+    opacity: 0.4;
+    animation: wiggle 4s ease-in-out infinite;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Add more cute animals */
+.container::before {
+    content: '🦄';
+    position: fixed;
+    top: 40%;
+    left: 3%;
+    font-size: 2.5rem;
+    opacity: 0.1;
+    animation: wiggle 5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container::after {
+    content: '🐰';
+    position: fixed;
+    top: 60%;
+    right: 3%;
+    font-size: 2.5rem;
+    opacity: 0.1;
+    animation: wiggle 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Adventure Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #1a0033 0%, #2d1b4e 50%, #4a2c6e 100%);
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = 1920;
+        canvas.height = 1080;
+
+        let frame = 0;
+        const particles = [];
+
+        // Create fireflies
+        for (let i = 0; i < 30; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 3 + 2,
+                speedX: (Math.random() - 0.5) * 2,
+                speedY: (Math.random() - 0.5) * 2,
+                opacity: Math.random()
+            });
+        }
+
+        function drawForest() {
+            // Sky gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#1a0033');
+            gradient.addColorStop(0.5, '#2d1b4e');
+            gradient.addColorStop(1, '#4a2c6e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Stars
+            ctx.fillStyle = '#ffffff';
+            for (let i = 0; i < 100; i++) {
+                const x = (i * 137.5) % canvas.width;
+                const y = (i * 217.3) % (canvas.height * 0.6);
+                const twinkle = Math.sin(frame * 0.05 + i) * 0.5 + 0.5;
+                ctx.globalAlpha = twinkle * 0.8;
+                ctx.fillRect(x, y, 2, 2);
+            }
+            ctx.globalAlpha = 1;
+
+            // Moon
+            ctx.fillStyle = '#ffd700';
+            ctx.beginPath();
+            ctx.arc(1600, 200, 80, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffed4e';
+            ctx.globalAlpha = 0.3;
+            ctx.beginPath();
+            ctx.arc(1600, 200, 100, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+
+        function drawTrees() {
+            // Silhouette trees
+            ctx.fillStyle = '#0a0015';
+
+            // Tree 1
+            ctx.beginPath();
+            ctx.moveTo(100, canvas.height);
+            ctx.lineTo(150, 400);
+            ctx.lineTo(200, canvas.height);
+            ctx.fill();
+
+            // Tree foliage
+            ctx.beginPath();
+            ctx.arc(150, 400, 100, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Tree 2
+            ctx.beginPath();
+            ctx.moveTo(1700, canvas.height);
+            ctx.lineTo(1750, 300);
+            ctx.lineTo(1800, canvas.height);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(1750, 300, 120, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Tree 3
+            ctx.beginPath();
+            ctx.moveTo(300, canvas.height);
+            ctx.lineTo(350, 500);
+            ctx.lineTo(400, canvas.height);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(350, 500, 80, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawFox() {
+            const foxX = 960 + Math.sin(frame * 0.02) * 50;
+            const foxY = 700;
+            const bounce = Math.sin(frame * 0.1) * 10;
+
+            ctx.save();
+            ctx.translate(foxX, foxY + bounce);
+
+            // Fox body
+            ctx.fillStyle = '#ff6b35';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 60, 40, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Fox head
+            ctx.beginPath();
+            ctx.arc(-20, -30, 35, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Fox ears
+            ctx.beginPath();
+            ctx.moveTo(-35, -50);
+            ctx.lineTo(-25, -65);
+            ctx.lineTo(-15, -50);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(-5, -50);
+            ctx.lineTo(5, -65);
+            ctx.lineTo(15, -50);
+            ctx.fill();
+
+            // Fox tail
+            ctx.beginPath();
+            ctx.ellipse(50, 10, 40, 25, Math.PI * 0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // White tip
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(75, 15, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Fox face details
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.ellipse(-20, -25, 20, 15, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Eyes
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(-28, -30, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(-12, -30, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Nose
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(-20, -20, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawFireflies() {
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+                p.opacity = Math.sin(frame * 0.05 + p.x) * 0.5 + 0.5;
+
+                const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
+                gradient.addColorStop(0, `rgba(255, 255, 150, ${p.opacity})`);
+                gradient.addColorStop(0.5, `rgba(255, 255, 100, ${p.opacity * 0.5})`);
+                gradient.addColorStop(1, 'rgba(255, 255, 100, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        function drawGround() {
+            // Ground
+            ctx.fillStyle = '#1a0f2e';
+            ctx.fillRect(0, 800, canvas.width, canvas.height - 800);
+
+            // Grass silhouettes
+            ctx.fillStyle = '#0f0820';
+            for (let i = 0; i < canvas.width; i += 20) {
+                const height = Math.random() * 30 + 20;
+                ctx.fillRect(i, 800 - height, 15, height);
+            }
+        }
+
+        function drawMagicSparkles() {
+            ctx.fillStyle = '#ff69b4';
+            for (let i = 0; i < 20; i++) {
+                const x = (i * 97 + frame * 2) % canvas.width;
+                const y = 300 + Math.sin(frame * 0.02 + i) * 200;
+                const size = Math.sin(frame * 0.1 + i) * 2 + 2;
+
+                ctx.globalAlpha = Math.sin(frame * 0.05 + i) * 0.5 + 0.5;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        function animate() {
+            drawForest();
+            drawTrees();
+            drawGround();
+            drawMagicSparkles();
+            drawFireflies();
+            drawFox();
+
+            frame++;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>

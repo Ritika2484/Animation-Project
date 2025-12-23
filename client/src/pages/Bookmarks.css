@@ -1,0 +1,62 @@
+/* Bookmarks Page Styles */
+.bookmarks-page {
+    min-height: 100vh;
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg);
+}
+
+.bookmarks-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+}
+
+.bookmarks-header h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+}
+
+.bookmarks-header p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+.bookmarks-empty {
+    text-align: center;
+    padding: var(--space-4xl);
+    background: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-md);
+}
+
+.bookmarks-empty-icon {
+    font-size: 100px;
+    margin-bottom: var(--space-lg);
+}
+
+.bookmarks-empty h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+}
+
+.bookmarks-empty p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+}
+
+.bookmarks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+    .bookmarks-grid {
+        grid-template-columns: 1fr;
+    }
+}

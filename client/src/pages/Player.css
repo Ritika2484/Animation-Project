@@ -1,0 +1,7 @@
+/* Player Page Styles */
+.player-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+}

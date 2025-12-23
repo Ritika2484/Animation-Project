@@ -1,0 +1,65 @@
+/* Loader Component Styles */
+.loader-fullscreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.loader-inline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+}
+
+.loader {
+    position: relative;
+}
+
+.loader-circle {
+    border-radius: 50%;
+    border: 3px solid rgba(168, 85, 247, 0.2);
+    border-top-color: var(--color-primary);
+}
+
+.loader-sm .loader-circle {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+}
+
+.loader-md .loader-circle {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+}
+
+.loader-lg .loader-circle {
+    width: 60px;
+    height: 60px;
+    border-width: 4px;
+}
+
+.loader-text {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    text-align: center;
+}
+
+.loader-fullscreen .loader-text {
+    color: white;
+}

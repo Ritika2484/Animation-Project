@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Adventure Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000000;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = 1920;
+        canvas.height = 1080;
+
+        let frame = 0;
+        const stars = [];
+        const planets = [];
+
+        // Create stars
+        for (let i = 0; i < 200; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2,
+                speed: Math.random() * 2 + 0.5
+            });
+        }
+
+        // Create planets
+        planets.push({
+            x: 400,
+            y: 300,
+            radius: 80,
+            color: '#8b5cf6',
+            ringColor: '#a78bfa',
+            hasRing: true
+        });
+
+        planets.push({
+            x: 1400,
+            y: 600,
+            radius: 60,
+            color: '#ec4899',
+            hasRing: false
+        });
+
+        planets.push({
+            x: 1200,
+            y: 250,
+            radius: 50,
+            color: '#3b82f6',
+            hasRing: false
+        });
+
+        function drawSpace() {
+            // Space background
+            const gradient = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 0, canvas.width / 2, canvas.height / 2, canvas.width);
+            gradient.addColorStop(0, '#1a0033');
+            gradient.addColorStop(0.5, '#0a001a');
+            gradient.addColorStop(1, '#000000');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawStars() {
+            stars.forEach(star => {
+                star.x -= star.speed;
+                if (star.x < 0) {
+                    star.x = canvas.width;
+                    star.y = Math.random() * canvas.height;
+                }
+
+                const twinkle = Math.sin(frame * 0.05 + star.x) * 0.5 + 0.5;
+                ctx.fillStyle = '#ffffff';
+                ctx.globalAlpha = twinkle;
+                ctx.fillRect(star.x, star.y, star.size, star.size);
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        function drawPlanets() {
+            planets.forEach((planet, index) => {
+                const wobble = Math.sin(frame * 0.02 + index) * 10;
+
+                // Planet shadow
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+                ctx.beginPath();
+                ctx.ellipse(planet.x + 10, planet.y + 10, planet.radius, planet.radius, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Planet
+                const planetGradient = ctx.createRadialGradient(
+                    planet.x - planet.radius * 0.3,
+                    planet.y - planet.radius * 0.3,
+                    planet.radius * 0.1,
+                    planet.x,
+                    planet.y,
+                    planet.radius
+                );
+                planetGradient.addColorStop(0, planet.color);
+                planetGradient.addColorStop(1, '#000000');
+
+                ctx.fillStyle = planetGradient;
+                ctx.beginPath();
+                ctx.arc(planet.x, planet.y + wobble, planet.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ring
+                if (planet.hasRing) {
+                    ctx.strokeStyle = planet.ringColor;
+                    ctx.lineWidth = 8;
+                    ctx.globalAlpha = 0.6;
+                    ctx.beginPath();
+                    ctx.ellipse(planet.x, planet.y + wobble, planet.radius * 1.5, planet.radius * 0.3, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.globalAlpha = 1;
+                }
+
+                // Planet details (craters/spots)
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+                ctx.beginPath();
+                ctx.arc(planet.x + 20, planet.y + wobble - 10, 10, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(planet.x - 15, planet.y + wobble + 15, 8, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        function drawSpaceship() {
+            const shipX = 960 + Math.sin(frame * 0.03) * 100;
+            const shipY = 540 + Math.cos(frame * 0.02) * 50;
+            const tilt = Math.sin(frame * 0.03) * 0.1;
+
+            ctx.save();
+            ctx.translate(shipX, shipY);
+            ctx.rotate(tilt);
+
+            // Spaceship body
+            ctx.fillStyle = '#60a5fa';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 80, 40, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cockpit
+            ctx.fillStyle = '#93c5fd';
+            ctx.beginPath();
+            ctx.arc(-20, -10, 25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Window
+            ctx.fillStyle = '#1e3a8a';
+            ctx.globalAlpha = 0.7;
+            ctx.beginPath();
+            ctx.arc(-20, -10, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            // Window reflection
+            ctx.fillStyle = '#ffffff';
+            ctx.globalAlpha = 0.4;
+            ctx.beginPath();
+            ctx.arc(-25, -15, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            // Wings
+            ctx.fillStyle = '#3b82f6';
+            ctx.beginPath();
+            ctx.moveTo(-40, 0);
+            ctx.lineTo(-60, -50);
+            ctx.lineTo(-30, -20);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(-40, 0);
+            ctx.lineTo(-60, 50);
+            ctx.lineTo(-30, 20);
+            ctx.fill();
+
+            // Engine glow
+            const pulse = Math.sin(frame * 0.2) * 0.3 + 0.7;
+            const engineGradient = ctx.createRadialGradient(60, 0, 5, 60, 0, 30);
+            engineGradient.addColorStop(0, `rgba(251, 146, 60, ${pulse})`);
+            engineGradient.addColorStop(0.5, `rgba(249, 115, 22, ${pulse * 0.6})`);
+            engineGradient.addColorStop(1, 'rgba(249, 115, 22, 0)');
+
+            ctx.fillStyle = engineGradient;
+            ctx.beginPath();
+            ctx.arc(60, 0, 30, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Engine
+            ctx.fillStyle = '#fb923c';
+            ctx.fillRect(50, -15, 20, 30);
+
+            ctx.restore();
+        }
+
+        function drawAsteroids() {
+            for (let i = 0; i < 5; i++) {
+                const x = ((frame * 3 + i * 300) % (canvas.width + 200)) - 100;
+                const y = 200 + i * 150;
+                const size = 20 + i * 10;
+                const rotation = frame * 0.02 + i;
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+
+                ctx.fillStyle = '#78716c';
+                ctx.beginPath();
+                ctx.moveTo(0, -size);
+                ctx.lineTo(size * 0.7, -size * 0.3);
+                ctx.lineTo(size, size * 0.2);
+                ctx.lineTo(size * 0.3, size);
+                ctx.lineTo(-size * 0.5, size * 0.6);
+                ctx.lineTo(-size, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#57534e';
+                ctx.beginPath();
+                ctx.arc(size * 0.3, -size * 0.2, size * 0.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        function drawNebula() {
+            ctx.globalAlpha = 0.3;
+
+            const nebula1 = ctx.createRadialGradient(300, 200, 50, 300, 200, 300);
+            nebula1.addColorStop(0, '#ec4899');
+            nebula1.addColorStop(1, 'transparent');
+            ctx.fillStyle = nebula1;
+            ctx.fillRect(0, 0, 600, 400);
+
+            const nebula2 = ctx.createRadialGradient(1600, 800, 50, 1600, 800, 350);
+            nebula2.addColorStop(0, '#8b5cf6');
+            nebula2.addColorStop(1, 'transparent');
+            ctx.fillStyle = nebula2;
+            ctx.fillRect(1200, 500, 720, 580);
+
+            ctx.globalAlpha = 1;
+        }
+
+        function animate() {
+            drawSpace();
+            drawNebula();
+            drawStars();
+            drawPlanets();
+            drawAsteroids();
+            drawSpaceship();
+
+            frame++;
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>

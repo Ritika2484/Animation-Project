@@ -1,0 +1,1186 @@
+================================================================================
+STORY APP BACKEND - COMPLETE POSTMAN TESTING GUIDE
+================================================================================
+
+BASE URL: http://localhost:3000/api
+
+IMPORTANT: For all authenticated requests, Postman will automatically handle
+session cookies after login. Make sure to enable "Automatically follow redirects"
+and cookies in Postman settings.
+
+================================================================================
+SECTION 1: AUTHENTICATION
+================================================================================
+
+1.1 REGISTER USER
+------------------
+Method: POST
+URL: http://localhost:3000/api/auth/register
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "password": "password123",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+Expected Response (201):
+{
+  "success": true,
+  "message": "User registered successfully",
+  "data": {
+    "user": {
+      "id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "username": "johndoe",
+      "email": "john@example.com",
+      "role": "user"
+    }
+  }
+}
+
+Note: Session cookie is automatically set. You're now logged in!
+
+------------------
+
+1.2 LOGIN USER
+------------------
+Method: POST
+URL: http://localhost:3000/api/auth/login
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "user": {
+      "id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "username": "johndoe",
+      "email": "john@example.com",
+      "role": "user"
+    }
+  }
+}
+
+------------------
+
+1.3 GET CURRENT USER
+------------------
+Method: GET
+URL: http://localhost:3000/api/auth/me
+Headers: (none needed - session cookie sent automatically)
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "User retrieved successfully",
+  "data": {
+    "user": {
+      "_id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "username": "johndoe",
+      "email": "john@example.com",
+      "role": "user",
+      "childProfiles": [],
+      "createdAt": "2025-12-16T15:00:00.000Z",
+      "updatedAt": "2025-12-16T15:00:00.000Z"
+    }
+  }
+}
+
+------------------
+
+1.4 LOGOUT USER
+------------------
+Method: GET
+URL: http://localhost:3000/api/auth/logout
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Logged out successfully"
+}
+
+================================================================================
+SECTION 2: USER MANAGEMENT
+================================================================================
+
+2.1 GET USER PROFILE
+------------------
+Method: GET
+URL: http://localhost:3000/api/user/profile
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Profile retrieved successfully",
+  "data": {
+    "user": {
+      "_id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "username": "johndoe",
+      "email": "john@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "childProfiles": []
+    }
+  }
+}
+
+------------------
+
+2.2 UPDATE USER PROFILE
+------------------
+Method: PUT
+URL: http://localhost:3000/api/user/profile
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "username": "johndoe_updated",
+  "firstName": "Jonathan",
+  "lastName": "Doe",
+  "phoneNumber": "+1234567890"
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Profile updated successfully",
+  "data": {
+    "user": {
+      "_id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "username": "johndoe_updated",
+      "firstName": "Jonathan",
+      "lastName": "Doe",
+      "phoneNumber": "+1234567890"
+    }
+  }
+}
+
+------------------
+
+2.3 CHANGE PASSWORD
+------------------
+Method: PUT
+URL: http://localhost:3000/api/user/change-password
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "oldPassword": "password123",
+  "newPassword": "newpassword456"
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Password changed successfully"
+}
+
+------------------
+
+2.4 GET USER STATISTICS
+------------------
+Method: GET
+URL: http://localhost:3000/api/user/stats
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Statistics retrieved successfully",
+  "data": {
+    "stats": {
+      "totalChildren": 2,
+      "completedStories": 15,
+      "inProgressStories": 3
+    }
+  }
+}
+
+------------------
+
+2.5 DELETE ACCOUNT
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/user/account
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Account deleted successfully"
+}
+
+================================================================================
+SECTION 3: CHILD PROFILES
+================================================================================
+
+3.1 CREATE CHILD PROFILE
+------------------
+Method: POST
+URL: http://localhost:3000/api/child
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "name": "Emma",
+  "age": 7,
+  "preferences": {
+    "favoriteCategories": ["adventure", "fantasy"],
+    "readingLevel": "intermediate"
+  }
+}
+
+Expected Response (201):
+{
+  "success": true,
+  "message": "Child profile created successfully",
+  "data": {
+    "childProfile": {
+      "_id": "675f8b2c3d4e5f6a7b8c9d0e",
+      "name": "Emma",
+      "age": 7,
+      "parentUser": "675f8a1b2c3d4e5f6a7b8c9d",
+      "preferences": {
+        "favoriteCategories": ["adventure", "fantasy"],
+        "ageGroup": "6-8",
+        "readingLevel": "intermediate"
+      },
+      "isActive": true
+    }
+  }
+}
+
+------------------
+
+3.2 GET ALL CHILD PROFILES
+------------------
+Method: GET
+URL: http://localhost:3000/api/child
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Child profiles retrieved successfully",
+  "data": {
+    "childProfiles": [
+      {
+        "_id": "675f8b2c3d4e5f6a7b8c9d0e",
+        "name": "Emma",
+        "age": 7,
+        "preferences": {
+          "favoriteCategories": ["adventure", "fantasy"],
+          "ageGroup": "6-8"
+        }
+      }
+    ]
+  }
+}
+
+------------------
+
+3.3 GET CHILD PROFILE BY ID
+------------------
+Method: GET
+URL: http://localhost:3000/api/child/675f8b2c3d4e5f6a7b8c9d0e
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Child profile retrieved successfully",
+  "data": {
+    "childProfile": {
+      "_id": "675f8b2c3d4e5f6a7b8c9d0e",
+      "name": "Emma",
+      "age": 7
+    }
+  }
+}
+
+------------------
+
+3.4 UPDATE CHILD PROFILE
+------------------
+Method: PUT
+URL: http://localhost:3000/api/child/675f8b2c3d4e5f6a7b8c9d0e
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "name": "Emma Smith",
+  "age": 8,
+  "preferences": {
+    "favoriteCategories": ["adventure", "fantasy", "science"]
+  }
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Child profile updated successfully",
+  "data": {
+    "childProfile": {
+      "_id": "675f8b2c3d4e5f6a7b8c9d0e",
+      "name": "Emma Smith",
+      "age": 8
+    }
+  }
+}
+
+------------------
+
+3.5 DELETE CHILD PROFILE
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/child/675f8b2c3d4e5f6a7b8c9d0e
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Child profile deleted successfully"
+}
+
+================================================================================
+SECTION 4: STORIES (PUBLIC ENDPOINTS)
+================================================================================
+
+4.1 GET ALL STORIES (WITH PAGINATION)
+------------------
+Method: GET
+URL: http://localhost:3000/api/story?page=1&limit=10
+
+Optional Query Parameters:
+- page: Page number (default: 1)
+- limit: Items per page (default: 10)
+- category: Filter by category (adventure, fantasy, etc.)
+- ageGroup: Filter by age group (0-2, 3-5, 6-8, 9-12, 13+)
+
+Example with filters:
+http://localhost:3000/api/story?page=1&limit=5&category=adventure&ageGroup=6-8
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Stories retrieved successfully",
+  "data": [
+    {
+      "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+      "title": "The Magic Forest",
+      "description": "An adventure in a magical forest",
+      "coverImage": "/uploads/cover.jpg",
+      "ageGroup": "6-8",
+      "category": "adventure",
+      "tags": ["magic", "forest"],
+      "author": "Story Author",
+      "duration": 5,
+      "views": 150,
+      "likes": 25
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "itemsPerPage": 10,
+    "totalItems": 45,
+    "totalPages": 5,
+    "hasNextPage": true,
+    "hasPrevPage": false
+  }
+}
+
+------------------
+
+4.2 GET STORY BY ID
+------------------
+Method: GET
+URL: http://localhost:3000/api/story/675f8c3d4e5f6a7b8c9d0e1f
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Story retrieved successfully",
+  "data": {
+    "story": {
+      "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+      "title": "The Magic Forest",
+      "description": "An adventure in a magical forest",
+      "content": "Once upon a time in a magical forest...",
+      "coverImage": "/uploads/cover.jpg",
+      "ageGroup": "6-8",
+      "category": "adventure",
+      "tags": ["magic", "forest"],
+      "views": 151
+    }
+  }
+}
+
+------------------
+
+4.3 SEARCH STORIES
+------------------
+Method: GET
+URL: http://localhost:3000/api/story/search?q=magic&page=1&limit=10
+
+Query Parameters:
+- q: Search query (required)
+- page: Page number (optional)
+- limit: Items per page (optional)
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Search results retrieved successfully",
+  "data": [
+    {
+      "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+      "title": "The Magic Forest",
+      "description": "An adventure in a magical forest"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "itemsPerPage": 10,
+    "totalItems": 3,
+    "totalPages": 1
+  }
+}
+
+------------------
+
+4.4 GET STORIES BY CATEGORY
+------------------
+Method: GET
+URL: http://localhost:3000/api/story/category/adventure?page=1&limit=10
+
+Categories:
+- adventure
+- fantasy
+- educational
+- fairy-tale
+- science
+- animals
+- friendship
+- mystery
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Stories in category 'adventure' retrieved successfully",
+  "data": [...],
+  "pagination": {...}
+}
+
+------------------
+
+4.5 GET RECOMMENDATIONS FOR CHILD
+------------------
+Method: GET
+URL: http://localhost:3000/api/story/recommendations/675f8b2c3d4e5f6a7b8c9d0e?limit=10
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Recommendations retrieved successfully",
+  "data": {
+    "stories": [...]
+  }
+}
+
+================================================================================
+SECTION 5: STORIES (ADMIN ONLY)
+================================================================================
+
+Note: First, you need to manually update a user to admin role in MongoDB:
+db.users.updateOne({email: "john@example.com"}, {$set: {role: "admin"}})
+
+5.1 CREATE STORY (ADMIN)
+------------------
+Method: POST
+URL: http://localhost:3000/api/story
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "title": "The Magic Forest",
+  "description": "An adventure in a magical forest",
+  "content": "Once upon a time in a magical forest, there lived a young girl named Emma. She loved to explore the woods near her home. One day, she discovered a hidden path that led to an enchanted clearing filled with glowing flowers and talking animals.",
+  "coverImage": "/uploads/magic_forest.jpg",
+  "ageGroup": "6-8",
+  "category": "adventure",
+  "tags": ["magic", "forest", "adventure", "animals"],
+  "author": "Story Author"
+}
+
+Expected Response (201):
+{
+  "success": true,
+  "message": "Story created successfully",
+  "data": {
+    "story": {
+      "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+      "title": "The Magic Forest",
+      "description": "An adventure in a magical forest",
+      "duration": 5,
+      "isPublished": false
+    }
+  }
+}
+
+------------------
+
+5.2 UPDATE STORY (ADMIN)
+------------------
+Method: PUT
+URL: http://localhost:3000/api/story/675f8c3d4e5f6a7b8c9d0e1f
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "title": "The Magic Forest - Updated",
+  "isPublished": true
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Story updated successfully",
+  "data": {
+    "story": {
+      "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+      "title": "The Magic Forest - Updated",
+      "isPublished": true
+    }
+  }
+}
+
+------------------
+
+5.3 DELETE STORY (ADMIN)
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/story/675f8c3d4e5f6a7b8c9d0e1f
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Story deleted successfully"
+}
+
+================================================================================
+SECTION 6: PROGRESS TRACKING
+================================================================================
+
+6.1 UPDATE READING PROGRESS
+------------------
+Method: POST
+URL: http://localhost:3000/api/progress/update
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "childId": "675f8b2c3d4e5f6a7b8c9d0e",
+  "storyId": "675f8c3d4e5f6a7b8c9d0e1f",
+  "progress": 45,
+  "lastReadPosition": 1250
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Progress updated successfully",
+  "data": {
+    "progress": {
+      "_id": "675f8d4e5f6a7b8c9d0e1f20",
+      "childProfile": "675f8b2c3d4e5f6a7b8c9d0e",
+      "story": {
+        "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+        "title": "The Magic Forest",
+        "coverImage": "/uploads/cover.jpg"
+      },
+      "progress": 45,
+      "lastReadPosition": 1250,
+      "isCompleted": false
+    }
+  }
+}
+
+------------------
+
+6.2 MARK STORY AS COMPLETE
+------------------
+Method: POST
+URL: http://localhost:3000/api/progress/complete
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "childId": "675f8b2c3d4e5f6a7b8c9d0e",
+  "storyId": "675f8c3d4e5f6a7b8c9d0e1f"
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Story marked as complete",
+  "data": {
+    "progress": {
+      "progress": 100,
+      "isCompleted": true,
+      "completedAt": "2025-12-16T15:30:00.000Z"
+    }
+  }
+}
+
+------------------
+
+6.3 GET CHILD'S PROGRESS
+------------------
+Method: GET
+URL: http://localhost:3000/api/progress/child/675f8b2c3d4e5f6a7b8c9d0e
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Progress retrieved successfully",
+  "data": {
+    "progress": [
+      {
+        "_id": "675f8d4e5f6a7b8c9d0e1f20",
+        "story": {
+          "title": "The Magic Forest",
+          "coverImage": "/uploads/cover.jpg",
+          "category": "adventure"
+        },
+        "progress": 45,
+        "isCompleted": false,
+        "lastAccessedAt": "2025-12-16T15:25:00.000Z"
+      }
+    ]
+  }
+}
+
+------------------
+
+6.4 GET CHILD'S PROGRESS STATISTICS
+------------------
+Method: GET
+URL: http://localhost:3000/api/progress/child/675f8b2c3d4e5f6a7b8c9d0e/stats
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Statistics retrieved successfully",
+  "data": {
+    "stats": {
+      "totalStarted": 10,
+      "totalCompleted": 5,
+      "inProgress": 5,
+      "averageProgress": 67
+    }
+  }
+}
+
+================================================================================
+SECTION 7: BOOKMARKS
+================================================================================
+
+7.1 ADD BOOKMARK
+------------------
+Method: POST
+URL: http://localhost:3000/api/bookmark/add
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "childId": "675f8b2c3d4e5f6a7b8c9d0e",
+  "storyId": "675f8c3d4e5f6a7b8c9d0e1f",
+  "note": "Emma's favorite story"
+}
+
+Expected Response (201):
+{
+  "success": true,
+  "message": "Bookmark added successfully",
+  "data": {
+    "bookmark": {
+      "_id": "675f8e5f6a7b8c9d0e1f2021",
+      "childProfile": "675f8b2c3d4e5f6a7b8c9d0e",
+      "story": {
+        "_id": "675f8c3d4e5f6a7b8c9d0e1f",
+        "title": "The Magic Forest",
+        "coverImage": "/uploads/cover.jpg",
+        "category": "adventure"
+      },
+      "note": "Emma's favorite story"
+    }
+  }
+}
+
+------------------
+
+7.2 GET CHILD'S BOOKMARKS
+------------------
+Method: GET
+URL: http://localhost:3000/api/bookmark/child/675f8b2c3d4e5f6a7b8c9d0e
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Bookmarks retrieved successfully",
+  "data": {
+    "bookmarks": [
+      {
+        "_id": "675f8e5f6a7b8c9d0e1f2021",
+        "story": {
+          "title": "The Magic Forest",
+          "description": "An adventure in a magical forest",
+          "coverImage": "/uploads/cover.jpg",
+          "category": "adventure",
+          "ageGroup": "6-8"
+        },
+        "note": "Emma's favorite story",
+        "createdAt": "2025-12-16T15:35:00.000Z"
+      }
+    ]
+  }
+}
+
+------------------
+
+7.3 CHECK IF STORY IS BOOKMARKED
+------------------
+Method: GET
+URL: http://localhost:3000/api/bookmark/check/675f8b2c3d4e5f6a7b8c9d0e/675f8c3d4e5f6a7b8c9d0e1f
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Bookmark status retrieved",
+  "data": {
+    "isBookmarked": true,
+    "bookmarkId": "675f8e5f6a7b8c9d0e1f2021"
+  }
+}
+
+------------------
+
+7.4 REMOVE BOOKMARK
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/bookmark/remove/675f8e5f6a7b8c9d0e1f2021
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Bookmark removed successfully"
+}
+
+================================================================================
+SECTION 8: FILE UPLOAD
+================================================================================
+
+8.1 UPLOAD IMAGE
+------------------
+Method: POST
+URL: http://localhost:3000/api/upload/image
+Headers:
+  (Do not set Content-Type - Postman will set it automatically for form-data)
+
+Body (form-data):
+Key: image
+Type: File
+Value: [Select an image file - JPEG, PNG, GIF, or WebP, max 5MB]
+
+Expected Response (201):
+{
+  "success": true,
+  "message": "Image uploaded successfully",
+  "data": {
+    "filename": "magic_forest_1702742400000_abc123.jpg",
+    "url": "/uploads/magic_forest_1702742400000_abc123.jpg",
+    "size": 245678
+  }
+}
+
+------------------
+
+8.2 DELETE IMAGE
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/upload/image/magic_forest_1702742400000_abc123.jpg
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Image deleted successfully"
+}
+
+================================================================================
+SECTION 9: ADMIN ENDPOINTS
+================================================================================
+
+Note: All admin endpoints require admin role. Update user role in MongoDB first.
+
+9.1 GET ALL USERS
+------------------
+Method: GET
+URL: http://localhost:3000/api/admin/users?page=1&limit=20
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Users retrieved successfully",
+  "data": [...],
+  "pagination": {...}
+}
+
+------------------
+
+9.2 GET USER BY ID
+------------------
+Method: GET
+URL: http://localhost:3000/api/admin/users/675f8a1b2c3d4e5f6a7b8c9d
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "User retrieved successfully",
+  "data": {
+    "user": {
+      "_id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "username": "johndoe",
+      "email": "john@example.com",
+      "role": "user",
+      "childProfiles": [...]
+    }
+  }
+}
+
+------------------
+
+9.3 UPDATE USER ROLE
+------------------
+Method: PUT
+URL: http://localhost:3000/api/admin/users/675f8a1b2c3d4e5f6a7b8c9d/role
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "role": "admin"
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "User role updated successfully",
+  "data": {
+    "user": {
+      "_id": "675f8a1b2c3d4e5f6a7b8c9d",
+      "role": "admin"
+    }
+  }
+}
+
+------------------
+
+9.4 DELETE USER
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/admin/users/675f8a1b2c3d4e5f6a7b8c9d
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "User deleted successfully"
+}
+
+------------------
+
+9.5 CREATE EVENT
+------------------
+Method: POST
+URL: http://localhost:3000/api/admin/events
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "title": "New Story Contest",
+  "description": "Submit your favorite story and win prizes!",
+  "eventDate": "2025-12-25T00:00:00Z",
+  "imageUrl": "/uploads/contest.jpg",
+  "eventType": "contest",
+  "priority": "high"
+}
+
+Expected Response (201):
+{
+  "success": true,
+  "message": "Event created successfully",
+  "data": {
+    "event": {
+      "_id": "675f8f6a7b8c9d0e1f202122",
+      "title": "New Story Contest",
+      "description": "Submit your favorite story and win prizes!",
+      "eventDate": "2025-12-25T00:00:00.000Z",
+      "eventType": "contest",
+      "priority": "high",
+      "isActive": true
+    }
+  }
+}
+
+------------------
+
+9.6 UPDATE EVENT
+------------------
+Method: PUT
+URL: http://localhost:3000/api/admin/events/675f8f6a7b8c9d0e1f202122
+Headers:
+  Content-Type: application/json
+
+Body (raw JSON):
+{
+  "title": "Updated Story Contest",
+  "isActive": false
+}
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Event updated successfully",
+  "data": {
+    "event": {...}
+  }
+}
+
+------------------
+
+9.7 DELETE EVENT
+------------------
+Method: DELETE
+URL: http://localhost:3000/api/admin/events/675f8f6a7b8c9d0e1f202122
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Event deleted successfully"
+}
+
+------------------
+
+9.8 GET ALL EVENTS
+------------------
+Method: GET
+URL: http://localhost:3000/api/admin/events?active=true
+
+Query Parameters:
+- active: Filter by active status (true/false)
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Events retrieved successfully",
+  "data": {
+    "events": [
+      {
+        "_id": "675f8f6a7b8c9d0e1f202122",
+        "title": "New Story Contest",
+        "eventDate": "2025-12-25T00:00:00.000Z",
+        "isActive": true,
+        "createdBy": {
+          "username": "admin",
+          "email": "admin@example.com"
+        }
+      }
+    ]
+  }
+}
+
+------------------
+
+9.9 GET DASHBOARD STATISTICS
+------------------
+Method: GET
+URL: http://localhost:3000/api/admin/dashboard/stats
+
+Expected Response (200):
+{
+  "success": true,
+  "message": "Dashboard statistics retrieved successfully",
+  "data": {
+    "stats": {
+      "users": {
+        "total": 150,
+        "admins": 2,
+        "recent": 25
+      },
+      "stories": {
+        "total": 45,
+        "published": 40,
+        "draft": 5
+      },
+      "children": 200,
+      "events": 5
+    }
+  }
+}
+
+================================================================================
+SECTION 10: TESTING WORKFLOW
+================================================================================
+
+RECOMMENDED TESTING ORDER:
+
+1. Start Server
+   - Run: npm run dev
+   - Verify: http://localhost:3000/health
+
+2. Authentication Flow
+   - Register a new user (1.1)
+   - Login (1.2)
+   - Get current user (1.3)
+
+3. User Profile
+   - Get profile (2.1)
+   - Update profile (2.2)
+   - Get stats (2.4)
+
+4. Child Profiles
+   - Create child profile (3.1)
+   - Get all children (3.2)
+   - Update child (3.4)
+
+5. Stories (Public)
+   - Get all stories (4.1)
+   - Search stories (4.3)
+   - Get story by ID (4.2)
+
+6. Admin Setup (MongoDB)
+   - Update user role to admin in MongoDB
+   - Login again as admin
+
+7. Stories (Admin)
+   - Create story (5.1)
+   - Update story (5.2)
+
+8. Progress Tracking
+   - Update progress (6.1)
+   - Get child progress (6.3)
+   - Mark complete (6.2)
+
+9. Bookmarks
+   - Add bookmark (7.1)
+   - Get bookmarks (7.2)
+   - Check bookmark (7.3)
+
+10. File Upload
+    - Upload image (8.1)
+    - Use uploaded image URL in story creation
+
+11. Admin Features
+    - Get all users (9.1)
+    - Create event (9.5)
+    - Get dashboard stats (9.9)
+
+================================================================================
+COMMON ERROR RESPONSES
+================================================================================
+
+401 Unauthorized:
+{
+  "success": false,
+  "message": "Not authenticated. Please login."
+}
+
+403 Forbidden:
+{
+  "success": false,
+  "message": "Access denied. Admin privileges required."
+}
+
+404 Not Found:
+{
+  "success": false,
+  "message": "Resource not found"
+}
+
+400 Bad Request:
+{
+  "success": false,
+  "message": "Validation Error",
+  "errors": ["Email is required", "Password must be at least 6 characters"]
+}
+
+500 Internal Server Error:
+{
+  "success": false,
+  "message": "Internal Server Error"
+}
+
+================================================================================
+POSTMAN TIPS
+================================================================================
+
+1. Create a Postman Collection
+   - Organize all requests by section
+   - Save example responses
+
+2. Use Environment Variables
+   - base_url: http://localhost:3000
+   - childId: (save after creating child)
+   - storyId: (save after creating story)
+
+3. Session Handling
+   - Postman automatically handles cookies
+   - No need to manually copy session IDs
+
+4. Test Scripts
+   - Add tests to verify response status
+   - Save IDs from responses for later use
+
+Example Test Script:
+```javascript
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response has success field", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.success).to.eql(true);
+});
+```
+
+5. Pre-request Scripts
+   - Use to set dynamic data
+   - Generate timestamps, random values
+
+================================================================================
+END OF GUIDE
+================================================================================
+
+For issues or questions, check:
+- Server logs in terminal
+- MongoDB connection status
+- Session cookie in Postman cookies tab
+- Request/response headers
+
+Happy Testing! 🚀

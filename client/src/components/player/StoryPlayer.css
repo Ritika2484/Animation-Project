@@ -1,0 +1,66 @@
+/* StoryPlayer Component Styles */
+.story-player {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-bg);
+}
+
+.story-player-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+    overflow: hidden;
+}
+
+.story-player-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+}
+
+.story-player-controls {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.story-player-audio {
+    display: flex;
+    justify-content: center;
+}
+
+.story-player-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.story-player-page-indicator {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .story-player-content {
+        padding: var(--space-lg);
+    }
+
+    .story-player-controls {
+        padding: var(--space-md);
+    }
+
+    .story-player-nav {
+        flex-wrap: wrap;
+    }
+}

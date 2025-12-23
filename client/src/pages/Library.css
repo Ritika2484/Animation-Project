@@ -1,0 +1,80 @@
+/* Library Page Styles */
+.library-page {
+    min-height: 100vh;
+    padding: var(--space-3xl) 0;
+    /* Transparent background to show starry sky */
+    background: transparent;
+}
+
+.library-header {
+    text-align: center;
+    margin-bottom: var(--space-4xl);
+    position: relative;
+}
+
+.library-header h1 {
+    font-size: var(--font-size-6xl);
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+
+    /* Magical Text Gradient */
+    background: linear-gradient(135deg, #fff 0%, #a5f3fc 50%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    /* Glowing Effect */
+    filter: drop-shadow(0 0 20px rgba(165, 243, 252, 0.4));
+    animation: floating 3s ease-in-out infinite;
+}
+
+.library-header p {
+    font-size: var(--font-size-xl);
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Glass Panel for Filters/Search if needed */
+.library-controls {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-3xl);
+}
+
+.library-results {
+    margin-top: var(--space-xl);
+}
+
+.library-count {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--space-lg);
+    text-align: right;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .library-header h1 {
+        font-size: var(--font-size-4xl);
+    }
+}

@@ -1,0 +1,113 @@
+/* CSS Variables & Theme */
+:root {
+  /* Colors - Soft Pastels & Dreamy */
+  --color-primary: hsl(280, 60%, 75%);
+  --color-primary-light: hsl(280, 60%, 85%);
+  --color-primary-dark: hsl(280, 60%, 65%);
+
+  --color-secondary: hsl(40, 85%, 75%);
+  --color-secondary-light: hsl(40, 85%, 85%);
+
+  --color-accent: hsl(340, 70%, 80%);
+  --color-accent-light: hsl(340, 70%, 88%);
+
+  --color-success: hsl(150, 50%, 70%);
+  --color-warning: hsl(35, 80%, 70%);
+  --color-error: hsl(0, 60%, 75%);
+  --color-info: hsl(200, 60%, 75%);
+
+  /* Soft, Dreamy Neutrals */
+  --color-bg: hsl(210, 40%, 98%);
+  --color-bg-secondary: hsl(210, 30%, 96%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-surface-elevated: hsl(0, 0%, 100%);
+
+  --color-text: hsl(240, 30%, 30%);
+  --color-text-secondary: hsl(240, 20%, 55%);
+  --color-text-muted: hsl(240, 15%, 70%);
+
+  --color-border: hsl(240, 10%, 88%);
+  --color-border-light: hsl(240, 8%, 92%);
+
+  /* Soft Pastel Gradients */
+  --gradient-primary: linear-gradient(135deg, hsl(280, 60%, 80%) 0%, hsl(340, 70%, 85%) 50%, hsl(200, 60%, 85%) 100%);
+  --gradient-secondary: linear-gradient(135deg, hsl(160, 50%, 80%) 0%, hsl(200, 60%, 85%) 50%, hsl(280, 60%, 85%) 100%);
+  --gradient-warm: linear-gradient(135deg, hsl(40, 85%, 80%) 0%, hsl(340, 70%, 85%) 50%, hsl(280, 60%, 85%) 100%);
+  --gradient-cool: linear-gradient(135deg, hsl(180, 50%, 85%) 0%, hsl(200, 60%, 88%) 50%, hsl(280, 60%, 88%) 100%);
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Border Radius - Extra Rounded & Friendly */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Soft Dreamy Shadows */
+  --shadow-sm: 0 2px 4px 0 rgba(180, 140, 230, 0.08);
+  --shadow-md: 0 4px 8px -1px rgba(180, 140, 230, 0.12), 0 2px 4px -1px rgba(255, 180, 200, 0.08);
+  --shadow-lg: 0 10px 20px -3px rgba(180, 140, 230, 0.15), 0 4px 8px -2px rgba(255, 180, 200, 0.1);
+  --shadow-xl: 0 20px 30px -5px rgba(180, 140, 230, 0.18), 0 10px 15px -5px rgba(255, 180, 200, 0.12);
+  --shadow-2xl: 0 25px 50px -12px rgba(180, 140, 230, 0.22);
+  --shadow-glow: 0 0 20px rgba(180, 140, 230, 0.3), 0 0 10px rgba(255, 180, 200, 0.2);
+
+  /* Typography */
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Fredoka', 'Outfit', sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Z-index */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --color-bg: hsl(240, 15%, 10%);
+  --color-bg-secondary: hsl(240, 12%, 15%);
+  --color-surface: hsl(240, 10%, 18%);
+  --color-surface-elevated: hsl(240, 10%, 22%);
+
+  --color-text: hsl(240, 10%, 95%);
+  --color-text-secondary: hsl(240, 8%, 70%);
+  --color-text-muted: hsl(240, 6%, 55%);
+
+  --color-border: hsl(240, 8%, 25%);
+  --color-border-light: hsl(240, 6%, 20%);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+}

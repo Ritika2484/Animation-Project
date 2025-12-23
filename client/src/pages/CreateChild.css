@@ -1,0 +1,96 @@
+/* CreateChild Page Styles */
+.create-child-page {
+    min-height: 100vh;
+    padding: var(--space-3xl) 0;
+    background: var(--color-bg);
+}
+
+.create-child-container {
+    background: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-3xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.create-child-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+}
+
+.create-child-header h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+}
+
+.create-child-header p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+.create-child-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.avatar-selection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.avatar-label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: var(--space-md);
+}
+
+.avatar-option {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    font-size: var(--font-size-3xl);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-option:hover {
+    border-color: var(--color-primary-light);
+    transform: scale(1.1);
+}
+
+.avatar-option.selected {
+    border-color: var(--color-primary);
+    background: var(--gradient-primary);
+    transform: scale(1.15);
+}
+
+.create-child-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+    .create-child-container {
+        padding: var(--space-2xl);
+    }
+}

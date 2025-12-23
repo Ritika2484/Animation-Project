@@ -1,0 +1,110 @@
+/* Cartoon Background Pattern */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a78bfa' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+/* Add cute cloud shapes in background */
+.container {
+    position: relative;
+}
+
+.library-page::before,
+.auth-page::before {
+    content: '☁️';
+    position: fixed;
+    top: 10%;
+    right: 15%;
+    font-size: 4rem;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.library-page::after,
+.auth-page::after {
+    content: '☁️';
+    position: fixed;
+    bottom: 15%;
+    left: 10%;
+    font-size: 3.5rem;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Make cards stand out with white background */
+.card,
+.story-card,
+.auth-container,
+.upload-section,
+.story-filters {
+    background: white !important;
+    box-shadow: 0 4px 20px rgba(167, 139, 250, 0.15) !important;
+}
+
+/* Better button visibility */
+.btn-primary {
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%) !important;
+    color: white !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 15px rgba(167, 139, 250, 0.4) !important;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(167, 139, 250, 0.5) !important;
+    transform: translateY(-2px);
+}
+
+/* Make section titles more visible */
+.section-title {
+    color: #6b21a8 !important;
+    font-weight: 800 !important;
+    text-shadow: 0 2px 4px rgba(107, 33, 168, 0.1);
+}
+
+/* Better contrast for story cards */
+.story-card-title {
+    color: #1f2937 !important;
+    font-weight: 700 !important;
+}
+
+/* Improve badge visibility */
+.badge-age {
+    background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+.badge-genre {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+    color: white !important;
+    font-weight: 600 !important;
+}
+
+/* Clean navigation bar if exists */
+nav {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Make input fields cleaner */
+.input-container {
+    background: white !important;
+    border: 2px solid #e5e7eb !important;
+}
+
+.input-container:hover {
+    border-color: #a78bfa !important;
+}
+
+.input-focused {
+    border-color: #a78bfa !important;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1) !important;
+}
